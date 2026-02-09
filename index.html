@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #fff0f7;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(255, 105, 180, 0.25);
+      text-align: center;
+      max-width: 350px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4f9a;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 14px;
+    }
+
+    .stickers {
+      font-size: 28px;
+      margin: 15px 0;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .yes {
+      background: #ff69b4;
+      color: white;
+    }
+
+    .no {
+      background: #ffd1e6;
+      color: #ff4f9a;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-weight: 600;
+      color: #ff4f9a;
+    }
+
+    /* Heart rain */
+    .heart {
+      position: absolute;
+      top: -10px;
+      color: #ff69b4;
+      font-size: 20px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hemmlooo Boobooo 💕</h1>
+    <p>
+      According to my code, my heart has only one variable… and it’s you 🥺
+    </p>
+
+    <div class="stickers">
+      🧸🌸💌✨🍓
+    </div>
+
+    <h2>Will you be my Valentine?</h2>
+
+    <button class="yes" onclick="yesClicked()">Yes 💕</button>
+    <button class="no" onclick="noClicked()">No 🙈</button>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    function yesClicked() {
+      document.getElementById("message").innerHTML =
+        "YEAHH BOII 💃💖<br>You are now the luckiest person among 8 billion 🌍<br>Perfect pick of the whole universe ✨";
+    }
+
+    function noClicked() {
+      document.getElementById("message").innerHTML =
+        "😤 Acha soch lo…<br><br>YES bol warna 🍫 Kinder Joy nahi milega 😌💗";
+    }
+
+    // Heart rain generator
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }, 300);
+  </script>
+
+</body>
+</html>
